@@ -70,11 +70,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # not mounted at /io: scripts/check_package.py would then match paths of the Rust library such as std/src/io
       - name: Build and test inside the manylinux image
         env:
           PY: ${{ matrix.python }}
         run: |
-          docker run --rm -e RUST_VERSION -e MATURIN_VERSION -e PY -v "$PWD:/io" -w /io "$MANYLINUX_IMAGE" bash -euc '
+          docker run --rm -e RUST_VERSION -e MATURIN_VERSION -e PY -v "$PWD:/work/otoquant-ion" -w /work/otoquant-ion "$MANYLINUX_IMAGE" bash -euc '
             curl --proto "=https" --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain "$RUST_VERSION"
             export PATH="$HOME/.cargo/bin:$PATH"
             bash scripts/ci_wheel.sh "/opt/python/$PY/bin/python"
