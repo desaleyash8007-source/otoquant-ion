@@ -16,13 +16,13 @@ _spec.loader.exec_module(bench)
 
 
 def test_rules_and_circuits_are_the_hashed_files():
-    assert bench.hashes() == ([], 20)
+    assert bench.hashes() == ([], 23)
 
 
 def test_ratios_verdicts_and_tables_follow_from_the_raw_timings():
     bad, rows, seen = bench.problems(*bench.load())
     assert bad == []
-    assert len(rows) == 85 + 18 and seen == 8 + 13
+    assert len(rows) == 85 + 18 and seen == 8 + 11
     assert all(r[5].startswith("FASTER") for r in rows)
 
 
@@ -38,3 +38,19 @@ def test_control_a_changed_table_is_caught():
     row["ours"] = [x * 1.05 for x in row["ours"]]
     row["ratio"] *= 1.05
     assert any("README.md" in b for b in bench.problems(race, extra)[0])
+
+
+def test_newer_race_and_its_table_follow_from_the_raw_timings():
+    bad, done, skipped, lines = bench.newer(bench.load_newer())
+    assert bad == []
+    assert (len(done), len(skipped), lines) == (148, 2, 18)
+    assert all(word.startswith("FASTER") for _, word in done)
+
+
+def test_control_a_changed_newer_timing_and_table_are_caught():
+    race = bench.load_newer()
+    row = min((r for r in race if "ratio" in r), key=lambda r: r["ratio"])
+    row["ours"] = [x * 1.05 for x in row["ours"]]
+    assert any(b.startswith("Linux ellis") for b in bench.newer(race)[0])
+    row["ratio"] *= 1.05
+    assert any(b.startswith("README.md") for b in bench.newer(race)[0])

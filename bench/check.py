@@ -4,6 +4,8 @@
   1. The race rules and the circuits are the files that were hashed before the race (rules/RACED.sha256).
   2. Every ratio and verdict in ../results follows from the raw rates by the rule in rules/PASS-RULE-RACE25.md.
   3. The speed tables in ../README.md and ../docs/NOTE.md print those ratios.
+  4. The same for the newer races of 30 and 31 December 2026 (rules/RULE-V2-2026-12-30.md,
+     RULE-CLIFFT-LEAK-2026-12-31.md and RULE-QLIFF-RECHECK-2026-12-31.md) and their table in ../README.md.
 
 It does not time anything: it shows that the tables match the timings we recorded, not that another machine gives the same.
 """
@@ -31,6 +33,17 @@ NAMES = {
     "PECOS dev 5491e42d": "pecos",
 }
 NOISE = {"leakage": "leak", "full model": "full"}
+NEWER = {
+    "qliff 1.0.0": "qliff",
+    "Ellis 0.2.0": "ellis",
+    "Clifft 0.15.0": "clifft",
+    "Clifft main a98ccab": "clifft_main",
+    "Stim 1.16.0, official wheel": "stim",
+    "Stim 1.16.0, built for the processor": "stimn_v1160",
+    "Stim main ffe0d04, built for the processor": "stimn_main",
+    "deltakit-stim 0.2.7": "dk",
+    "SymFT 2026.10.8": "symft",
+}
 
 
 def load():
@@ -109,6 +122,45 @@ def tables(all_rows):
     return bad, seen
 
 
+def load_newer():
+    return [
+        row
+        for name in ("30-linux", "30-windows", "31-linux-clifft-leakage", "31-second-laptop-qliff")
+        for row in json.loads((ROOT / "results" / ("race-2026-12-%s.json" % name)).read_text(encoding="utf-8"))
+    ]
+
+
+def newer(race):
+    """The newer races: problems, compared rows as (row, verdict), rows not tested, table lines compared."""
+    bad, done, skipped, groups = [], [], [], {}
+    for r in race:
+        if r["verdict"] == "NOT TESTED":
+            skipped.append(r)
+            continue
+        ratio, word = judge(r["ours"], r["rival_runs"])
+        if abs(ratio / r["ratio"] - 1) > 1e-9 or word != r["verdict"]:
+            bad.append("%(system)s %(rival)s %(circuit)s %(noise)s: recorded %(ratio).4g %(verdict)s" % r)
+        done.append((r, word))
+        groups.setdefault((r["system"], r["rival"], r["noise"]), []).append((ratio, r["circuit"]))
+    seen = set()
+    for line in (ROOT / "README.md").read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if not line.startswith("|") or not cells[0].startswith(("Linux", "Windows")):
+            continue
+        key = (cells[0], NEWER.get(cells[1]), NOISE.get(cells[2].lower(), cells[2].lower()))
+        found = sorted(groups.get(key, []))
+        ok = found and key not in seen and len(found) == int(cells[3])
+        for text, end in ((cells[4], 0), (cells[5], -1)):
+            number = text.split()[0].replace(",", "")
+            digits = len(number.partition(".")[2])
+            ok = ok and abs(float(number) - found[end][0]) <= 0.5 * 10**-digits + 1e-9 and found[end][1] in text
+        seen.add(key)
+        if not ok:
+            bad.append("README.md: " + line)
+    bad += ["README.md: no line for %s %s %s" % key for key in groups if key not in seen]
+    return bad, done, skipped, len(seen)
+
+
 def problems(race, extra):
     all_rows = rows(race, extra)
     bad = [
@@ -133,6 +185,12 @@ def main():
         % (len(all_rows), faster, sum("unstable" in r[5] for r in all_rows))
     )
     print("tables: %d lines compared" % seen)
+    newer_bad, done, skipped, lines = newer(load_newer())
+    bad += newer_bad
+    print(
+        "newer race: %d rows, %d read FASTER, %d not tested, %d table lines compared"
+        % (len(done), sum(w.startswith("FASTER") for _, w in done), len(skipped), lines)
+    )
     for b in bad:
         print("PROBLEM " + b)
     print("FAIL" if bad or changed else "PASS")

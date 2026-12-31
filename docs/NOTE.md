@@ -45,17 +45,19 @@ The central ideas are not ours (see Credit). Our contribution is one engine that
 | PECOS dev 5491e42d | full | 1 | 9 | 2,827 (surf11szz) | 6,663 (surf7szz) |
 
 
-**Reading the large numbers.** On leakage Clifft uses its general trajectory method, and Ellis hands native-ZZ circuits to Clifft. Those rows compare a special method with a general one:
+**Newer races.** On 30 and 31 December 2026 we raced the release again, with every tool at the fastest batch size we found for it. Several leads are smaller there. The table is in the README, section "Newer races"; where it differs from this one, use the newer one.
+
+**Withdrawn on 31 December 2026: Clifft on leakage.** The first version of this note gave ratios of 7.36 to 431,487 (one thread, 9 rows) and 21,485 (12 threads, 1 row). Clifft ran there with `execution="auto"`. It also offers `execution="online"`, which we had not tried and which is far faster on most of these circuits, so those rows were unfair to Clifft. Raced again under a new rule, each at the fastest set-up we found, the ratios are 5.19 (MEM_RB56_L32) to 1,128 (surf11cx). The 12-thread row was not repeated. The old raw rates stay in `results/` for the record.
+
+**Reading the large numbers.** Ellis itself chooses to hand native-ZZ circuits with leakage to Clifft. These rows measure Ellis as it comes, not Clifft at its best, and compare a special method with a general one:
 
 | Against | Noise | Threads | Rows | Smallest ratio | Largest ratio |
 |---|---|---|---|---|---|
-| Clifft 0.15.0 | leak | 1 | 9 | 7.36 (MEM_RB56_L32) | 431,487 (surf11cx) |
-| Clifft 0.15.0 | leak | 12 | 1 | 21,485 (surf7szz) | 21,485 (surf7szz) |
 | Ellis 0.2.0 (handed to Clifft) | leak | 1 | 4 | 23.23 (surf11szz) | 553 (surf3szz) |
 
-They say nothing about these tools on the problems they are built for. The same holds for the PECOS row above: PECOS runs every shot, gate by gate, through a stabilizer simulator, which is general but slow.
+They say nothing about either tool on the problems they are built for. The same holds for the PECOS row above: PECOS runs every shot, gate by gate, through a stabilizer simulator, which is general but slow.
 
-**Size unstable.** In 8 of the 85 rows the runs of one tool varied by more than 20 %. The direction is safe, the size is not a firm number: Clifft surf11szz leak, Clifft surf7cx pauli 12 threads, Ellis surf5szz pauli, Ellis surf5szz leak, Ellis surf7szz pauli, Ellis surf11szz leak, Ellis MEM_RB56_L32 pauli, Ellis MEM_RB56_L32 leak.
+**Size unstable.** In 8 of the 85 rows the runs of one tool varied by more than 20 %. The direction is safe, the size is not a firm number: Clifft surf11szz leak (withdrawn), Clifft surf7cx pauli 12 threads, Ellis surf5szz pauli, Ellis surf5szz leak, Ellis surf7szz pauli, Ellis surf11szz leak, Ellis MEM_RB56_L32 pauli, Ellis MEM_RB56_L32 leak.
 
 **Stim.** The race used the official wheel, which has SSE2 code at most, while our engine uses AVX2. We therefore also built Stim 1.16.0 from source for the processor. Its rate was up to 2.2 times that of the wheel, and ours was 4.8 to 11.2 times its rate (9 of 9 rows; sizes unstable on surf7cx, surf11cx, surf11szz and MEM_RB56_L32). The sampler used is Stim's measurement sampler (`compile_sampler`), not its detector sampler, which gives a different output.
 

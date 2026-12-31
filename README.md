@@ -20,7 +20,7 @@ No prebuilt packages have been published. Install from source. You need Python 3
 pip install .
 ```
 
-Tested with Python 3.11 to 3.14 on Windows 11 and Python 3.12 on Ubuntu 24.04 (WSL2), all on x86-64. macOS and ARM processors have not been tested. On processors without AVX2 a slower code path is used.
+The tests pass with Python 3.11 to 3.14 on Windows and Linux (x86-64) and on macOS 15 (Intel and Apple processors); see the [test runs](https://github.com/desaleyash8007-source/otoquant-ion/actions). Speed was measured only on Windows and Linux with Intel processors. Linux and Windows on ARM have not been tested. On processors without AVX2 a slower code path is used.
 
 `rust-toolchain.toml` selects Rust 1.96.0, the compiler used for the Windows speed results; with [rustup](https://rustup.rs) it is installed for you. With Rust 1.100.0 one circuit (surf5cx, Pauli noise) ran about 15 % slower.
 
@@ -91,6 +91,36 @@ One thread, 9 circuits (rotated surface codes of distance 3 to 11 with CX and wi
 | PECOS dev 5491e42d | full model | 9 | 2,827 | 6,663 |
 
 Read these with [docs/NOTE.md](docs/NOTE.md): it has the rules, the machines, the rows whose size was unstable, and what was not tested. Raw rates are in [results/](results/) and the rules, fixed before the race, in [bench/rules/](bench/rules/). `python bench/check.py` recomputes every ratio and table line from the raw rates; it times nothing. PECOS runs every shot, gate by gate, through a stabilizer simulator, which is general but slow, so that row compares a special method with a general one. Different rows come from two different machines and must not be combined.
+
+### Newer races, 30 and 31 December 2026
+In the table above every tool got one call for all shots. Several tools, Stim most of all, are faster in smaller batches. We therefore raced release 0.1.0 again with every tool, ours included, at the fastest batch size we found for it. One thread, packed records, one machine unless the line says "second laptop" (Intel i5-1334U; the second is an i7-12650H), Linux in WSL2 and Windows separately. Closest results first:
+
+| System | Against | Noise | Circuits | Smallest | Largest |
+|---|---|---|---|---|---|
+| Linux | Ellis 0.2.0 | leakage | 5 | 1.08 (surf7cx) | 2.24 (surf3cx) |
+| Linux, second laptop | qliff 1.0.0 | Pauli | 9 | 1.10 (surf11cx) | 2.08 (surf5szz) |
+| Windows | qliff 1.0.0 | Pauli | 9 | 1.17 (surf11cx) | 1.98 (surf5szz) |
+| Windows, second laptop | qliff 1.0.0 | Pauli | 9 | 1.17 (surf11cx) | 2.00 (surf7szz) |
+| Linux | qliff 1.0.0 | Pauli | 9 | 1.19 (surf11cx) | 2.06 (surf5szz) |
+| Linux | Clifft main a98ccab | Pauli | 9 | 1.52 (surf3cx) | 6.17 (MEM_RB56_L32) |
+| Linux | Clifft 0.15.0 | Pauli | 9 | 1.61 (surf3cx) | 5.99 (MEM_RB56_L32) |
+| Linux | Stim main ffe0d04, built for the processor | Pauli | 9 | 1.86 (surf11szz) | 3.51 (surf3cx) |
+| Linux | Ellis 0.2.0 | Pauli | 9 | 2.07 (surf11cx) | 4.80 (MEM_RB56_L32) |
+| Windows | Clifft 0.15.0 | Pauli | 9 | 2.12 (surf3cx) | 6.17 (MEM_RB56_L32) |
+| Windows | qliff 1.0.0 | leakage | 4 | 3.85 (surf3cx) | 16.9 (surf11cx) |
+| Linux | Stim 1.16.0, built for the processor | Pauli | 9 | 3.85 (MEM_RB56_L32) | 6.30 (surf5cx) |
+| Linux | qliff 1.0.0 | leakage | 4 | 3.97 (surf3cx) | 17.7 (surf11cx) |
+| Windows | deltakit-stim 0.2.7 | Pauli | 9 | 4.76 (MEM_RB56_L32) | 19.0 (surf11szz) |
+| Linux | Clifft 0.15.0 | leakage | 9 | 5.19 (MEM_RB56_L32) | 1,128 (surf11cx) |
+| Windows | Stim 1.16.0, official wheel | Pauli | 9 | 5.70 (MEM_RB56_L32) | 11.9 (surf7cx) |
+| Linux | deltakit-stim 0.2.7 | Pauli | 9 | 7.62 (MEM_RB56_L32) | 24.5 (surf11szz) |
+| Linux | SymFT 2026.10.8 | Pauli | 9 | 7.91 (MEM_RB56_L32) | 24.9 (surf5cx) |
+
+**Correction, 31 December 2026.** The first version of docs/NOTE.md, which is also the one on Zenodo, gave ratios of 7.36 to 431,487 against Clifft with leakage. We had run Clifft with `execution="auto"` and had not tried `execution="online"`, which is far faster on most of these circuits. Those rows were unfair to Clifft and are withdrawn. The Clifft leakage line in the table replaces them. It was raced on 31 December under its own rule, [RULE-CLIFFT-LEAK-2026-12-31.md](bench/rules/RULE-CLIFFT-LEAK-2026-12-31.md), and there Clifft returned one byte per readout, its only form for this.
+
+Where the older table and this one differ, use this one. Our lead over Ellis with leakage goes down to 1.08, and the lead over Stim is smaller than in the table above. Ours was the faster in all 148 comparisons that ran. Two did not run (qliff with leakage on the memory circuit, once per system), because of a fault in our adapter and not in qliff. One size is unstable: Stim 1.16.0 built for the processor on surf11szz. Do not combine ratios from different systems.
+
+The rule for the lines of 30 December was written before that race: [RULE-V2-2026-12-30.md](bench/rules/RULE-V2-2026-12-30.md). It also records that in quick, noisy trials on another laptop (Intel i7-12650H, WSL2) qliff was faster than ours on the two largest circuits, at 0.70 to 0.87. We raced that again on the same laptop under its own rule, [RULE-QLIFF-RECHECK-2026-12-31.md](bench/rules/RULE-QLIFF-RECHECK-2026-12-31.md): ours was the faster on all nine circuits, on Windows and on Linux, by 1.10 to 2.08. The trials did not hold up.
 
 ## Leakage study
 [docs/LEAKAGE-STUDY.md](docs/LEAKAGE-STUDY.md) uses this software to simulate surface codes of distance 3 to 11 with emission and leakage, in a noise model built from published component rates. It is a demonstration inside one model, not a comparison with a machine. Raw counts, rules fixed in advance and check scripts are in [study/](study/).
