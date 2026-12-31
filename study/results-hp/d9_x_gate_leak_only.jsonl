@@ -1,0 +1,9 @@
+{"d": 9, "basis": "x", "arm": "gate_leak_only", "chunk": 0, "shots": 1000000, "errors": 21}
+{"d": 9, "basis": "x", "arm": "gate_leak_only", "chunk": 1, "shots": 1000000, "errors": 16}
+{"d": 9, "basis": "x", "arm": "gate_leak_only", "chunk": 2, "shots": 1000000, "errors": 22}
+{"d": 9, "basis": "x", "arm": "gate_leak_only", "chunk": 3, "shots": 1000000, "errors": 24}
+{"d": 9, "basis": "x", "arm": "gate_leak_only", "chunk": 4, "shots": 1000000, "errors": 35}
+{"d": 9, "basis": "x", "arm": "gate_leak_only", "chunk": 5, "shots": 1000000, "errors": 23}
+{"d": 9, "basis": "x", "arm": "gate_leak_only", "chunk": 6, "shots": 1000000, "errors": 9}
+{"d": 9, "basis": "x", "arm": "gate_leak_only", "chunk": 7, "shots": 1000000, "errors": 25}
+{"d": 9, "basis": "x", "arm": "gate_leak_only", "chunk": 8, "shots": 1000000, "errors": 31}

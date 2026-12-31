@@ -1,0 +1,48 @@
+[build-system]
+requires = ["maturin>=1.9,<2.0"]
+build-backend = "_build_backend"
+backend-path = ["."]
+
+[project]
+name = "otoquant-ion"
+version = "0.1.0"
+description = "Fast simulator for trapped-ion quantum computer noise (Clifford circuits)"
+readme = "README.md"
+license = "LicenseRef-OtoQuant-Source-1.0"
+license-files = ["LICENSE", "NOTICE", "LICENSES/*"]
+authors = [{ name = "Yash Desale, OtoQuant Labs" }]
+requires-python = ">=3.11"
+keywords = ["quantum computing", "quantum error correction", "trapped ions", "noise simulation", "leakage", "stabilizer simulation"]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Rust",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = ["numpy>=2"]
+
+[project.urls]
+Homepage = "https://www.otoquant.com"
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-xdist", "scipy", "stim>=1.15"]
+
+[tool.maturin]
+manifest-path = "crates/python/Cargo.toml"
+module-name = "otoquant_ion"
+profile = "release"
+locked = true
+include = [{ path = "otoquant_ion.pyi", format = "sdist" }, { path = "rust-toolchain.toml", format = "sdist" }, { path = "CITATION.cff", format = "sdist" }, { path = "docs/**/*", format = "sdist" }, { path = "results/**/*", format = "sdist" }, { path = "tests/*.py", format = "sdist" }, { path = "bench/**/*", format = "sdist" }, { path = "scripts/*.py", format = "sdist" }, { path = "_build_backend.py", format = "sdist" }, { path = "study/**/*", format = "sdist" }]
+exclude = ["**/__pycache__/**"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["release", "target", "dist", ".venv", "__pycache__", ".pytest_cache"]
+
+[tool.ruff]
+line-length = 120
+# the frozen scripts of the study stay as they were run
+extend-exclude = ["study/common.py", "study/run.py", "study/judge.py", "study/gates.py", "study/g3.py", "study/g3ours.py", "study/g3_d5_chunks.py", "study/g4.py"]
+
+[tool.ruff.lint.per-file-ignores]
+"study/rerun.py" = ["E402"]  # the thread count is set before the imports

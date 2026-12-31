@@ -1,0 +1,30 @@
+[package]
+name = "otoquant-ion-core"
+version = "0.1.0"
+edition = "2024"
+authors = ["Yash Desale, OtoQuant Labs"]
+homepage = "https://www.otoquant.com"
+license-file = "../../LICENSE"
+publish = false
+
+[dependencies]
+rand = "0.9"
+rand_chacha = "0.9"
+rayon = "1"
+serde_json = "1"
+
+[dev-dependencies]
+rand = "0.9"
+
+[target.'cfg(windows)'.dev-dependencies]
+windows-sys = { version = "0.59", features = ["Win32_System_ProcessStatus", "Win32_System_Threading"] }
+
+[lints.clippy]
+# bit-sliced code walks several arrays of words with one index
+needless_range_loop = "allow"
+too_many_arguments = "allow"
+type_complexity = "allow"
+
+[features]
+mutants = []
+portable = []

@@ -1,0 +1,87 @@
+# Builds and tests wheels for Windows, Linux (manylinux) and macOS (Intel and Apple). It publishes nothing:
+# the wheels are kept as files of the workflow run.
+name: wheels
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  RUST_VERSION: "1.96.0"
+  MATURIN_VERSION: "1.14.1"
+  # quay.io/pypa/manylinux_2_28_x86_64, pinned on 29 December 2026
+  MANYLINUX_IMAGE: "quay.io/pypa/manylinux_2_28_x86_64@sha256:277f0f39fe27975b3e40beaab66f459089f574bd0429b84baa319052a9fada8a"
+
+jobs:
+  rust-tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04, macos-15-intel, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # rust-toolchain.toml selects the compiler
+      - run: cargo test --release --locked
+
+  wheels:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, macos-15-intel, macos-15]
+        python: ["3.11", "3.12", "3.13", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Build and test
+        run: bash scripts/ci_wheel.sh python
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheel-${{ matrix.os }}-py${{ matrix.python }}
+          path: dist/*.whl
+          if-no-files-found: error
+
+  manylinux:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["cp311-cp311", "cp312-cp312", "cp313-cp313", "cp314-cp314"]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build and test inside the manylinux image
+        env:
+          PY: ${{ matrix.python }}
+        run: |
+          docker run --rm -e RUST_VERSION -e MATURIN_VERSION -e PY -v "$PWD:/io" -w /io "$MANYLINUX_IMAGE" bash -euc '
+            curl --proto "=https" --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain "$RUST_VERSION"
+            export PATH="$HOME/.cargo/bin:$PATH"
+            bash scripts/ci_wheel.sh "/opt/python/$PY/bin/python"
+            ls dist/*manylinux*.whl
+          '
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wheel-manylinux-${{ matrix.python }}
+          path: dist/*.whl
+          if-no-files-found: error

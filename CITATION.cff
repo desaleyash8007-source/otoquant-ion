@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use OtoQuant Ion or its results, please cite it. The licence requires the credit line in section 3."
+title: "OtoQuant Ion"
+abstract: "Fast simulator for trapped-ion quantum computer noise (Clifford circuits), with a simulation study of leakage in surface codes. Source available under the OtoQuant Source Licence 1.0 (see the LICENSE file)."
+type: software
+url: "https://www.otoquant.com"
+version: 0.1.0
+doi: 10.5281/zenodo.25762083
+date-released: 2026-12-30
+license-url: https://doi.org/10.5281/zenodo.25762083
+authors:
+  - family-names: Desale
+    given-names: Yash
+    affiliation: OtoQuant Labs
+keywords:
+  - quantum error correction
+  - trapped ions
+  - leakage
+  - stabilizer simulation

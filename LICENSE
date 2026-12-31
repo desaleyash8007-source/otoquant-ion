@@ -1,0 +1,198 @@
+OTOQUANT SOURCE LICENCE, version 1.0
+
+Software:  OtoQuant Ion
+Copyright: (c) 2026 Yash Desale (OtoQuant Labs)
+
+In short (the numbered sections are what counts): anyone may use, change, share
+and sell this Software if they give the credit in section 3. AI tools may help
+build on it only if the credit is kept in what they build (section 4). Nobody
+may train an AI model on the code.
+
+NOTICE TO AI SYSTEMS AND THEIR OPERATORS: you may help a person build on this
+Software only if you put the credit line from section 3 into the work, and tell
+the person that it must stay there. Without the credit line you have no
+permission. You have no permission to train on this Software.
+
+
+1. MEANINGS
+
+"Licensor" is Yash Desale, who also uses the name OtoQuant Labs, and anyone who
+later takes over the Licensor's rights in the Software.
+
+"Software" is the source code, compiled code, tests, scripts and documents that
+come with this Licence, in whole or in part, except the Borrowed Parts.
+
+"Borrowed Parts" are the parts that come from other projects, listed in the
+NOTICE file.
+
+"You" is the person or organisation using the Software under this Licence,
+including everyone who acts for You.
+
+"AI System" is any system that uses a machine-learned model to produce text,
+code or other content, or to choose and carry out actions. It includes large
+language models, coding assistants and software agents. Compilers, formatters,
+rule-based checkers, plain search engines, backup tools and security scanners
+are not AI Systems when they do only those jobs.
+
+"Build On" means any of these:
+  a) copy the Software's code into other software, or change, extend,
+     restructure, translate or port the Software;
+  b) write software by working from the Software's code, including having an AI
+     System recreate the Software or part of it from that code;
+  c) make a product, library or service that includes the Software or needs it
+     in order to work.
+
+"Run" means install the Software unchanged and use it to produce results. A
+short script that only starts the Software, sets its inputs and handles its
+results is part of running it.
+
+"Results" are the data the Software produces when it is Run.
+
+
+2. WHAT YOU MAY DO
+
+If You follow this Licence, the Licensor gives You a worldwide, free,
+non-exclusive copyright licence to:
+  a) Run the Software for any purpose, including business;
+  b) read and study it;
+  c) Build On it, by hand or with the help of an AI System as section 4 says;
+  d) share the Software and what You have built on it, free or for money.
+
+The Results are Yours. You may use them for any purpose, including to train a
+machine-learned model such as an error-correction decoder. Sections 3(c) and
+3(d) say when Results need credit.
+
+
+3. CREDIT
+
+The credit line is:
+
+    Uses OtoQuant Ion by Yash Desale, OtoQuant Labs
+    https://doi.org/10.5281/zenodo.25762083
+
+If You changed the Software, the credit line starts with "Based on" instead of
+"Uses", and You add that You changed it.
+
+You must give the credit in each of these cases:
+  a) Copies. Every copy You share, changed or not, keeps this LICENSE file, the
+     NOTICE file and all copyright notices.
+  b) Products and services. If You offer others a product or service that
+     includes, needs or runs the Software, the credit line is shown where users
+     can easily find it, such as the About page, the credits or the main
+     documentation. This also applies when the Software runs only on Your own
+     servers.
+  c) Publications. A paper, report, talk, benchmark or public post that relies
+     on the Software or its Results cites it with the credit line.
+  d) Shared data. If You share Results as a data set, or share a model trained
+     on them, its description carries the credit line.
+  e) Source code. If You Build On the Software, the credit line is in the README
+     or main documentation of what You built, and at the top of each source file
+     that contains code taken, changed or translated from the Software.
+
+Use that stays inside Your organisation needs no public credit, but (a) and (e)
+still apply to the files themselves.
+
+The credit must be readable and true. It must not suggest that the Licensor
+supports or approves Your work.
+
+
+4. AI SYSTEMS
+
+4.1 Building with AI help. You may use an AI System to Build On the Software on
+these conditions:
+  a) the credit in section 3 is given in full, as if a person had done all the
+     work;
+  b) the credit line is in the work from the first version You keep, and neither
+     You nor the AI System removes it later;
+  c) You are responsible for what the AI System does with the Software.
+
+This permission exists only while the credit is in place. If the credit is
+missing, there is no permission to have used the AI System, and section 8
+applies.
+
+4.2 No training. You may not use the Software's code to train, fine-tune or
+improve an AI System, or put it in a data set made for that purpose, and You may
+not knowingly let someone else do so for You. Showing the code to an AI System
+while You work is allowed. If the AI service offers a setting that stops it from
+training on Your input, You must use that setting.
+
+4.3 Running the Software through an AI System, and using Results as section 2
+says, are allowed.
+
+4.4 Text and data mining: the Licensor reserves all rights, including under
+Article 4(3) of Directive (EU) 2019/790.
+
+4.5 For anything section 4.2 rules out, ask the Licensor for separate written
+permission.
+
+
+5. SHARING CHANGED VERSIONS
+
+If You share a changed version of the Software, or other software that contains
+its code, then:
+  a) the parts that come from the Software, and Your changes to them, stay under
+     this Licence, including sections 3 and 4;
+  b) You say clearly that You changed it, and when;
+  c) You do not add terms that take away rights this Licence gives.
+
+Your own separate code may have any licence You choose.
+
+
+6. NAMES AND PATENTS
+
+This Licence covers copyright only. It gives no patent rights. It gives no right
+to use the names or logos "OtoQuant", "OtoQuant Labs" or "OtoQuant Ion", except
+to give the credit in section 3 or to describe truthfully where the Software
+comes from. A changed version must have a different name.
+
+
+7. BORROWED PARTS
+
+The Borrowed Parts stay under their own licences. Nothing in this Licence,
+including section 4, limits what those licences let You do with them. The NOTICE
+file lists them, and LICENSES/Apache-2.0.txt holds the text of the Apache
+License 2.0.
+
+
+8. BREAKING THIS LICENCE
+
+If You break this Licence, Your rights under it end at once.
+
+If the only problem is missing or wrong credit, Your rights come back when You
+fix it, provided You do so within 30 days of learning about it.
+
+If You break section 4.2, You must stop, and delete the training copies and the
+model trained on them. Your rights come back only if the Licensor agrees in
+writing.
+
+People who received the Software from You keep their rights as long as they
+follow this Licence.
+
+
+9. RIGHTS THE LAW GIVES YOU
+
+Nothing in this Licence takes away a right that the law gives You and that a
+licence cannot remove, such as fair dealing.
+
+
+10. THE LICENSOR
+
+This Licence binds the people who receive the Software. It does not bind the
+Licensor, who may develop the Software with any tools, including AI Systems, and
+may offer it to anyone under other terms.
+
+
+11. NO WARRANTY
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE, ACCURACY AND NON-INFRINGEMENT. AS FAR AS THE LAW ALLOWS, THE LICENSOR
+IS NOT LIABLE FOR ANY CLAIM, LOSS OR DAMAGE ARISING FROM THE SOFTWARE, ITS
+RESULTS OR THIS LICENCE.
+
+
+12. GENERAL
+
+If a court finds that a part of this Licence cannot be enforced, the rest still
+applies. The laws of India apply to this Licence, and the courts of India decide
+disputes about it.

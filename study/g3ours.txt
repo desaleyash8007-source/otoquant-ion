@@ -1,0 +1,8 @@
+ours  d3 z full errors 835 shots 1000000 fired 0.01290
+ours  d3 z full_lru errors 1419 shots 1000000 fired 0.01488
+ours  d3 x full errors 1151 shots 1000000 fired 0.01323
+ours  d3 x full_lru errors 2517 shots 1000000 fired 0.01518
+ours  d5 z full errors 257 shots 1000000 fired 0.01939
+ours  d5 z full_lru errors 343 shots 1000000 fired 0.01949
+ours  d5 x full errors 411 shots 1000000 fired 0.01964
+ours  d5 x full_lru errors 859 shots 1000000 fired 0.01971

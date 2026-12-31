@@ -1,0 +1,4 @@
+pecos d3 z full errors 825 shots 1000000 fired 0.01294 secs 345
+pecos d3 z full_lru errors 1396 shots 1000000 fired 0.01483 secs 705
+pecos d3 x full errors 1123 shots 1000000 fired 0.01325 secs 992
+pecos d3 x full_lru errors 2613 shots 1000000 fired 0.01531 secs 697

@@ -1,0 +1,5 @@
+{"d": 5, "basis": "z", "arm": "gate_leak_only", "chunk": 0, "shots": 1000000, "errors": 44}
+{"d": 5, "basis": "z", "arm": "gate_leak_only", "chunk": 1, "shots": 1000000, "errors": 44}
+{"d": 5, "basis": "z", "arm": "gate_leak_only", "chunk": 2, "shots": 1000000, "errors": 35}
+{"d": 5, "basis": "z", "arm": "gate_leak_only", "chunk": 3, "shots": 1000000, "errors": 49}
+{"d": 5, "basis": "z", "arm": "gate_leak_only", "chunk": 4, "shots": 1000000, "errors": 57}

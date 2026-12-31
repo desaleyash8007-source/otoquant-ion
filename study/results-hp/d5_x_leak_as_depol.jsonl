@@ -1,0 +1,2 @@
+{"d": 5, "basis": "x", "arm": "leak_as_depol", "chunk": 0, "shots": 1000000, "errors": 148}
+{"d": 5, "basis": "x", "arm": "leak_as_depol", "chunk": 1, "shots": 1000000, "errors": 152}

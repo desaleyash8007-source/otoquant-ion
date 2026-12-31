@@ -1,0 +1,14 @@
+{"d": 9, "basis": "z", "arm": "full_lru", "chunk": 0, "shots": 1000000, "errors": 23}
+{"d": 9, "basis": "z", "arm": "full_lru", "chunk": 1, "shots": 1000000, "errors": 16}
+{"d": 9, "basis": "z", "arm": "full_lru", "chunk": 2, "shots": 1000000, "errors": 9}
+{"d": 9, "basis": "z", "arm": "full_lru", "chunk": 3, "shots": 1000000, "errors": 22}
+{"d": 9, "basis": "z", "arm": "full_lru", "chunk": 4, "shots": 1000000, "errors": 17}
+{"d": 9, "basis": "z", "arm": "full_lru", "chunk": 5, "shots": 1000000, "errors": 8}
+{"d": 9, "basis": "z", "arm": "full_lru", "chunk": 6, "shots": 1000000, "errors": 13}
+{"d": 9, "basis": "z", "arm": "full_lru", "chunk": 7, "shots": 1000000, "errors": 11}
+{"d": 9, "basis": "z", "arm": "full_lru", "chunk": 8, "shots": 1000000, "errors": 13}
+{"d": 9, "basis": "z", "arm": "full_lru", "chunk": 9, "shots": 1000000, "errors": 15}
+{"d": 9, "basis": "z", "arm": "full_lru", "chunk": 10, "shots": 1000000, "errors": 18}
+{"d": 9, "basis": "z", "arm": "full_lru", "chunk": 11, "shots": 1000000, "errors": 9}
+{"d": 9, "basis": "z", "arm": "full_lru", "chunk": 12, "shots": 1000000, "errors": 11}
+{"d": 9, "basis": "z", "arm": "full_lru", "chunk": 13, "shots": 1000000, "errors": 21}

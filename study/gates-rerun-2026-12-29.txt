@@ -1,0 +1,7 @@
+# gates.py, rerun on 29 Dec 2026 with the release build (python 3.11.9, stim 1.16.0, pymatching 2.4.0, numpy 2.4.6).
+# The output of the first run (26 Dec 2026) was not kept.
+G1 fired: 0 PASS
+G2 d3 z ours 791 stim 725 z 1.70 PASS
+G2 d3 x ours 2685 stim 2755 z -0.95 PASS
+G2 d5 z ours 112 stim 95 z 1.18 PASS
+G2 d5 x ours 869 stim 838 z 0.75 PASS

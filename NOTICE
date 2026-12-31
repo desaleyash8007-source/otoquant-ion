@@ -1,0 +1,31 @@
+OtoQuant Ion
+Copyright (C) 2026 Yash Desale (OtoQuant Labs), https://www.otoquant.com
+
+Methods and semantics this work builds on:
+- Stim: Pauli frame sampling, detector error models. C. Gidney, arXiv:2103.02202. https://github.com/quantumlib/Stim (Apache-2.0)
+- Ellis: exactness of a masked Pauli frame for lost and leaked qubits (Theorem 5). arXiv:2611.26173. https://github.com/isaachyw/ELLIS (Apache-2.0)
+- QuasiStim: a reference record per error pattern. arXiv:2610.15975.
+- PECOS: meaning of the noise parameters, re-implemented in Rust from the published source of GeneralNoiseModel
+  (crates/pecos-engines/src/noise/general.rs). The PECOS Developers. https://github.com/PECOS-packages/PECOS (Apache-2.0)
+
+crates/core/src/qtm.rs follows that PECOS source and was changed: rewritten for a different engine. What it takes from PECOS stays
+under Apache-2.0 (LICENSES/Apache-2.0.txt). The PECOS notice:
+
+    Copyright 2018 The PECOS Developers. The copyright for the code in PECOS is held by the contributors (or their
+    employers) for the code they contributed and is licensed under Apache-2.0. See the revision history in source control
+    for the list of contributors.
+
+    Copyright 2018 National Technology & Engineering Solutions of Sandia, LLC (NTESS). Under the terms of Contract
+    DE-NA0003525 with NTESS, the U.S. Government retains certain rights in this software.
+
+Included files from others:
+- bench/circuits/MEM_RB56_L32.qasm and .json are derived from a memory benchmark circuit (H2-1, 2025-04-30) in
+  https://github.com/CQCL/quantinuum-hardware-specifications (Apache-2.0). Changed: include lines and ordering comments removed; the .json
+  is the same circuit as a list of operations.
+- bench/circuits/surf*.qasm and .json were generated with Stim's surface code generator and rewritten in OpenQASM; the "szz" files use
+  native ZZ gates in place of CX.
+
+Rust crates compiled into the module keep their own licences (MIT, Apache-2.0, BSD-2-Clause, Unicode-3.0); they are
+listed with the licence texts in LICENSES/THIRD-PARTY-RUST.txt.
+
+No endorsement by any of these projects or by Quantinuum is implied.

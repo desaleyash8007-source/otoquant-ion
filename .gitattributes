@@ -1,0 +1,4 @@
+*        text=auto eol=lf
+study/** -text
+bench/rules/** -text
+bench/circuits/** -text

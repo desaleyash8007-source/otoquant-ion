@@ -1,0 +1,22 @@
+[package]
+name = "otoquant-ion-python"
+version = "0.1.0"
+edition = "2024"
+authors = ["Yash Desale, OtoQuant Labs"]
+homepage = "https://www.otoquant.com"
+license-file = "../../LICENSE"
+publish = false
+
+[lib]
+name = "otoquant_ion"
+crate-type = ["cdylib"]
+
+[dependencies]
+otoquant-ion-core = { path = "../core" }
+pyo3 = { version = "0.30", features = ["extension-module"] }
+numpy = "0.30"
+rayon = "1"
+
+[features]
+mutants = ["otoquant-ion-core/mutants"]
+portable = ["otoquant-ion-core/portable"]

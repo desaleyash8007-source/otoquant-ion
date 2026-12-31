@@ -1,0 +1,6 @@
+pecos d3 z leak_as_depol errors 493 shots 1000000 fired 0.00986
+pecos d3 z gate_leak_only errors 291 shots 1000000 fired 0.00989
+pecos d3 z pauli_only errors 298 shots 1000000 fired 0.00965
+pecos d3 x leak_as_depol errors 676 shots 1000000 fired 0.01015
+pecos d3 x gate_leak_only errors 1209 shots 1000000 fired 0.01138
+pecos d3 x pauli_only errors 1177 shots 1000000 fired 0.01115

@@ -1,0 +1,12 @@
+{"d": 9, "basis": "x", "arm": "pauli_only", "chunk": 0, "shots": 1000000, "errors": 18}
+{"d": 9, "basis": "x", "arm": "pauli_only", "chunk": 1, "shots": 1000000, "errors": 14}
+{"d": 9, "basis": "x", "arm": "pauli_only", "chunk": 2, "shots": 1000000, "errors": 16}
+{"d": 9, "basis": "x", "arm": "pauli_only", "chunk": 3, "shots": 1000000, "errors": 14}
+{"d": 9, "basis": "x", "arm": "pauli_only", "chunk": 4, "shots": 1000000, "errors": 26}
+{"d": 9, "basis": "x", "arm": "pauli_only", "chunk": 5, "shots": 1000000, "errors": 18}
+{"d": 9, "basis": "x", "arm": "pauli_only", "chunk": 6, "shots": 1000000, "errors": 15}
+{"d": 9, "basis": "x", "arm": "pauli_only", "chunk": 7, "shots": 1000000, "errors": 13}
+{"d": 9, "basis": "x", "arm": "pauli_only", "chunk": 8, "shots": 1000000, "errors": 22}
+{"d": 9, "basis": "x", "arm": "pauli_only", "chunk": 9, "shots": 1000000, "errors": 17}
+{"d": 9, "basis": "x", "arm": "pauli_only", "chunk": 10, "shots": 1000000, "errors": 17}
+{"d": 9, "basis": "x", "arm": "pauli_only", "chunk": 11, "shots": 1000000, "errors": 21}

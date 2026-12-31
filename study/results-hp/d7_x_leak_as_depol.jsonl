@@ -1,0 +1,7 @@
+{"d": 7, "basis": "x", "arm": "leak_as_depol", "chunk": 0, "shots": 1000000, "errors": 31}
+{"d": 7, "basis": "x", "arm": "leak_as_depol", "chunk": 1, "shots": 1000000, "errors": 26}
+{"d": 7, "basis": "x", "arm": "leak_as_depol", "chunk": 2, "shots": 1000000, "errors": 33}
+{"d": 7, "basis": "x", "arm": "leak_as_depol", "chunk": 3, "shots": 1000000, "errors": 29}
+{"d": 7, "basis": "x", "arm": "leak_as_depol", "chunk": 4, "shots": 1000000, "errors": 34}
+{"d": 7, "basis": "x", "arm": "leak_as_depol", "chunk": 5, "shots": 1000000, "errors": 29}
+{"d": 7, "basis": "x", "arm": "leak_as_depol", "chunk": 6, "shots": 1000000, "errors": 28}

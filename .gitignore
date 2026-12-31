@@ -1,0 +1,11 @@
+target/
+.venv/
+dist/
+release/
+__pycache__/
+.pytest_cache/
+bench/out-*/
+bench/main.json
+bench/ellis.json
+study/results/
+.ci-venv/

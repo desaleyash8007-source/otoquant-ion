@@ -1,0 +1,3 @@
+{"d": 5, "basis": "z", "arm": "leak_as_depol", "chunk": 0, "shots": 1000000, "errors": 98}
+{"d": 5, "basis": "z", "arm": "leak_as_depol", "chunk": 1, "shots": 1000000, "errors": 100}
+{"d": 5, "basis": "z", "arm": "leak_as_depol", "chunk": 2, "shots": 1000000, "errors": 98}

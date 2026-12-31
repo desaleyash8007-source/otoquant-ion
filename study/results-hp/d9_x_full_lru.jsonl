@@ -1,0 +1,4 @@
+{"d": 9, "basis": "x", "arm": "full_lru", "chunk": 0, "shots": 1000000, "errors": 47}
+{"d": 9, "basis": "x", "arm": "full_lru", "chunk": 1, "shots": 1000000, "errors": 55}
+{"d": 9, "basis": "x", "arm": "full_lru", "chunk": 2, "shots": 1000000, "errors": 67}
+{"d": 9, "basis": "x", "arm": "full_lru", "chunk": 3, "shots": 1000000, "errors": 56}

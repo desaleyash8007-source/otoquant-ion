@@ -1,0 +1,6 @@
+G3 d3, G3 d5 (40 pieces per cell, judged once) and G4: all 14 cells |z| < 3.5, largest 1.91; fired fractions agree within 0.00013. Engine check: G3 d3 z full repeated = 835, identical. Judged 2026-12-28 10:18 IST. G1, G2 passed 26 Dec. Main run may start.
+285dc4f74d5c8155fae411d166d5740c49b6f3ab6decc177f21bea1922559592 *g3ours.txt
+fa9f917be2820d3fef7fed24344d08c830b973bdb03279a3c862c7ffaa2d5539 *g3pecos.txt
+b072191806ca25b86bb2c60a6327ff6eff3a4ebb8bb477e9378777d470a56f0b *g3pecos_d5_chunks.txt
+84c77173cac4ccbeee5af587df420dfb6abd5cbf687f4c251c450fa13617fa76 *g4ours.txt
+8f06e23c61ac1c2d41059544f023d4a645a04917680c74f581ebfc8e4b913a8d *g4pecos.txt
